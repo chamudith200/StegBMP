@@ -110,28 +110,4 @@ Functions that populate `bmp->pixelData` (`BMP_ReadFile`, `BMP_FillSolid`, `BMP_
 
     gcc -Wall -Wextra -std=c11 main.c -o main
 
-  Define #define DBG 1 before #include "bmp.h" to enable debug logging.
-
-  API Reference
-
-   Function                                                                                              │ Description
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────
-   void BMP_InitHeader(BMP *bmp, int width, int height)                                                  │ Initializes headers, row padding, and buffer size for an uncompressed 24-bit BMP.
-   int BMP_ReadFile(BMP *bmp, const char *fileName)                                                      │ Reads an uncompressed 24-bit BMP from disk and allocates bmp->pixelData.
-   int BMP_CreateFile(const BMP *bmp, const char *fileName)                                              │ Writes an initialized BMP struct and its pixel buffer to disk.
-   int BMP_FillSolid(BMP *bmp, const uint8_t color[3])                                                   │ Allocates and fills bmp->pixelData with a solid BGR color.
-   int BMP_FillGradient(BMP *bmp, const uint8_t color1[3], const uint8_t color2[3])                      │ Allocates and fills bmp->pixelData with a horizontal BGR gradient.
-   int BMP_CreateSolidFill(const char *fileName, int height, int width, const uint8_t color[3])          │ One-shot helper to generate and save a solid-color BMP.
-   int BMP_CreateGradientFill(const char *fileName, int height, int width, const uint8_t color1[3],      │ One-shot helper to generate and save a horizontal-gradient BMP.
-   const uint8_t color2[3])                                                                              │
-   void BMP_Free(BMP *bmp)                                                                               │ Frees bmp->pixelData and resets buffer metadata.
-
-  Memory Ownership
-
-  Functions that populate bmp->pixelData (BMP_ReadFile, BMP_FillSolid, BMP_FillGradient) allocate the pixel buffer on the heap. Always call BMP_Free(&bmp) when finished. The one-shot
-  helpers (BMP_CreateSolidFill, BMP_CreateGradientFill) manage and free their buffers internally.
-
-  Notes
-
-  • Pixel channels are stored in BGR order ({blue, green, red}), matching the BMP specification.
-  • Only uncompressed 24-bit BMP files (BitsPerPixel == 24, Compression == 0) are supported.
+  
